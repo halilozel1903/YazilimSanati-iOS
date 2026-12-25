@@ -34,6 +34,8 @@ final class AppTests: XCTestCase {
     }
 
     private func checkLoadingIndicator(of name: String, screenshot: String) throws {
+        // The first start on a new simulator can take longer than the indicator is there.
+        launch(name).terminate()
         let app = launch(name)
         let label = app.staticTexts["Loading"]
         XCTAssertTrue(label.waitForExistence(timeout: 15))
