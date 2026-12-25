@@ -1,28 +1,19 @@
-import UIKit
+// `continue` skips the rest of this turn and goes on with the next one. This prints 1 to 10 without 5.
 
-for i in 1...10{
-    
-    if i == 5 {
+for number in 1...10 {
+    if number == 5 {
         continue
     }
-    print(i)
+    print(number)
 }
 
-// ----------------------------
-
-firstForLoop: for i in 1...10{
-    if i == 5{
-        continue firstForLoop
-    }
-    print(i)
-}
-
-firstFor: for number1 in 1...3 {
-    secondFor: for number2 in 1...5 {
-        if number2 == 4 {
-            continue firstFor
+// A label says which loop to continue. Here the outer loop goes on, so "outer" is never printed.
+outerLoop: for outer in 1...3 {
+    for inner in 1...5 {
+        if inner == 4 {
+            continue outerLoop
         }
-        print("number2 = \(number2)")
+        print("inner = \(inner)")
     }
-    print("number1 = \(number1)")
+    print("outer = \(outer)")
 }

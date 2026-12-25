@@ -1,75 +1,40 @@
-import UIKit
+// Loops over ranges, arrays and dictionaries.
 
+let last = 5
+print(Array(0...last)) // A closed range includes the end: [0, 1, 2, 3, 4, 5]
+print(Array(0..<last)) // A half-open range does not: [0, 1, 2, 3, 4]
 
-let usefulConstant = 5
-
-let closedRange = 0...usefulConstant
-let halfOpenRange = 0..<usefulConstant
-
-
-var sum = 0
 let count = 10
+var sum = 0
+for number in 1...count {
+    sum += number
+}
+print(sum) // 55
 
-for i in 1...count{
-    sum += i
+// Use _ when the value does not matter.
+for _ in 1...3 {
+    print("Swift")
 }
 
-
-for _ in 1...count{
-    sum += 1
+// `where` filters the values.
+for number in 1...count where number.isMultiple(of: 2) {
+    print("\(number) is an even number.")
 }
 
-
-for _ in 0...count where count > 100{
-    print("Swift Programming Language")
-}
-
-
-for index in 1...count where index % 2 == 0 {
-    print("\(index) is an even number.")
-}
-
-
-
-for floor in 10...15{
-    if floor == 13{
-        print("👻")
-        continue
-    }
-    print("Stop at Floor \(floor)")
-}
-
-
-for floor in 12...15{
-    for room in 11...16{
-        if room == 13{
-            print("👻")
-            continue
-        }
-        print("Clean room \(floor) \(room)")
+// Loops can be nested. There is no floor 13 and no room 13.
+for floor in 12...15 where floor != 13 {
+    for room in 11...14 where room != 13 {
+        print("Clean room \(floor)-\(room)")
     }
 }
 
-
-for sayi in 1...5{
-    print(sayi)
+let cities = ["Istanbul", "Ankara", "Izmir", "Bursa", "Sivas"]
+for city in cities {
+    print(city)
 }
 
-for _ in 1...5{
-    print("Halil Özel")
-}
-
-var city = ["Istanbul","Ankara","Izmir","Bursa","Sivas"]
-
-for sehir in city{
-    
-    print(sehir)
-}
-
-
-var cityArray = ["Istanbul":34,"Ankara":06,"Izmir":35,"Bursa":16,"Sivas":58]
-
-for (sehirler,plakalar) in cityArray{
-    
-    print("\(sehirler) ilinin plaka kodu : \(plakalar)")
+// A dictionary has no order, so sort it first.
+let licensePlates = ["Istanbul": 34, "Ankara": 6, "Izmir": 35, "Bursa": 16, "Sivas": 58]
+for (city, code) in licensePlates.sorted(by: { $0.value < $1.value }) {
+    print("The license plate code of \(city) is \(code).")
 }

@@ -1,21 +1,20 @@
-//
-//  ViewController.swift
-//  CarthageKullanimi
-//
-//  Created by Halil Özel on 3.03.2019.
-//  Copyright © 2019 Halil Özel. All rights reserved.
-//
-
-import UIKit
 import MBProgressHUD
+import UIKit
 
+/// Shows a loading indicator while the app does some work.
 class ViewController: UIViewController {
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        load()
+    }
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view, typically from a nib.
-        
-        MBProgressHUD.showAdded(to: self.view, animated: true)
+    private func load() {
+        let hud = MBProgressHUD.showAdded(to: view, animated: true)
+        hud.label.text = "Loading"
+        Task {
+            // Replace this with real work, such as a network request.
+            try? await Task.sleep(for: .seconds(5))
+            hud.hide(animated: true)
+        }
     }
 }
-
