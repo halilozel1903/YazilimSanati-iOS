@@ -16,7 +16,9 @@ The code of the iOS articles from the blog Yazılım Sanatı: five playgrounds a
 
 ## Apps
 
-<!-- shots -->
+| CocoaPods example | Safari example | The page in the app |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/cocoapods.png" width="220" alt="CocoaPods example"> | <img src="docs/screenshots/start.png" width="220" alt="Safari example"> | <img src="docs/screenshots/safari.png" width="220" alt="The page in the app"> |
 
 | App | What it shows |
 | --- | --- |
