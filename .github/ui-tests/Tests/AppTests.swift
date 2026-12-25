@@ -21,7 +21,9 @@ final class AppTests: XCTestCase {
         try saveScreenshot("start")
         button.tap()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 30))
-        sleep(6)
+        // The page is loaded when its text is there.
+        XCTAssertTrue(app.webViews.firstMatch.staticTexts.firstMatch.waitForExistence(timeout: 60))
+        sleep(10)
         try saveScreenshot("safari")
     }
 
