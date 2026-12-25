@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playgrounds:
+    name: Run the playgrounds
+    runs-on: ubuntu-latest
+    container: swift:6.4
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for playground in *.playground; do
+            echo "== $playground"
+            swift "$playground/Contents.swift"
+          done
+        shell: bash
+
+  launch:
+    name: Build and test on a simulator
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - run: command -v carthage || brew install --quiet carthage
+      - run: bash .github/scripts/test.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/

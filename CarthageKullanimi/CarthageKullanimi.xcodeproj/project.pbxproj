@@ -7,16 +7,31 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		292F5D28222BFB1900F76153 /* MBProgressHUD.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 292F5D27222BFB1900F76153 /* MBProgressHUD.framework */; };
+		292F5D28222BFB1900F76153 /* MBProgressHUD.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 292F5D27222BFB1900F76153 /* MBProgressHUD.xcframework */; };
 		29BB7B80222BF81700A34C13 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29BB7B7F222BF81700A34C13 /* AppDelegate.swift */; };
 		29BB7B82222BF81700A34C13 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29BB7B81222BF81700A34C13 /* ViewController.swift */; };
 		29BB7B85222BF81700A34C13 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 29BB7B83222BF81700A34C13 /* Main.storyboard */; };
 		29BB7B87222BF81800A34C13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 29BB7B86222BF81800A34C13 /* Assets.xcassets */; };
 		29BB7B8A222BF81800A34C13 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 29BB7B88222BF81800A34C13 /* LaunchScreen.storyboard */; };
+		292F5D2A222BFB1900F76153 /* MBProgressHUD.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 292F5D27222BFB1900F76153 /* MBProgressHUD.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		292F5D29222BFB7400F76153 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				292F5D2A222BFB1900F76153 /* MBProgressHUD.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		292F5D27222BFB1900F76153 /* MBProgressHUD.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MBProgressHUD.framework; path = Carthage/Build/iOS/MBProgressHUD.framework; sourceTree = "<group>"; };
+		292F5D27222BFB1900F76153 /* MBProgressHUD.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = MBProgressHUD.xcframework; path = Carthage/Build/MBProgressHUD.xcframework; sourceTree = "<group>"; };
 		29BB7B7C222BF81700A34C13 /* CarthageKullanimi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarthageKullanimi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		29BB7B7F222BF81700A34C13 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		29BB7B81222BF81700A34C13 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -31,7 +46,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				292F5D28222BFB1900F76153 /* MBProgressHUD.framework in Frameworks */,
+				292F5D28222BFB1900F76153 /* MBProgressHUD.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -41,7 +56,7 @@
 		292F5D26222BFB1900F76153 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				292F5D27222BFB1900F76153 /* MBProgressHUD.framework */,
+				292F5D27222BFB1900F76153 /* MBProgressHUD.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -86,7 +101,7 @@
 				29BB7B78222BF81700A34C13 /* Sources */,
 				29BB7B79222BF81700A34C13 /* Frameworks */,
 				29BB7B7A222BF81700A34C13 /* Resources */,
-				292F5D29222BFB7400F76153 /* ShellScript */,
+				292F5D29222BFB7400F76153 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -104,7 +119,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1010;
-				LastUpgradeCheck = 1010;
+				LastUpgradeCheck = 2700;
 				ORGANIZATIONNAME = "Halil Özel";
 				TargetAttributes = {
 					29BB7B7B222BF81700A34C13 = {
@@ -142,27 +157,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		292F5D29222BFB7400F76153 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/Carthage/Build/iOS/MBProgressHUD.framework",
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n/usr/local/bin/carthage copy-frameworks\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		29BB7B78222BF81700A34C13 /* Sources */ = {
@@ -247,7 +241,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -302,7 +296,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -318,10 +312,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/Carthage/Build/iOS",
-				);
 				INFOPLIST_FILE = CarthageKullanimi/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -329,7 +319,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.CarthageKullanimi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -340,10 +330,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 8Q29ZWM92L;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/Carthage/Build/iOS",
-				);
 				INFOPLIST_FILE = CarthageKullanimi/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -351,7 +337,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.halil.ozel.CarthageKullanimi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 4.2;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
